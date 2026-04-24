@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boutique Lili - Ropa para Dama</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <h1>Boutique Lili</h1>
+                </div>
+                <button class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#hero">Inicio</a></li>
+                    <li><a href="#productos">Productos</a></li>
+                    <li><a href="#categorias">Categorías</a></li>
+                    <li><a href="#envio">Envío</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+                <button class="cart-btn" id="cartBtn">
+                    <span class="cart-icon">🛒</span>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Carrito Sidebar -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Mi Carrito</h3>
+            <button class="cart-close" id="cartClose">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p class="cart-empty">Tu carrito está vacío</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">$0.00</span>
+            </div>
+            <div class="cart-actions">
+                <button class="btn btn-outline" id="verFacturaBtn">Ver Factura</button>
+                <button class="btn btn-primary" id="checkoutBtn">Finalizar Compra</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Invoice Modal -->
+    <div class="invoice-overlay" id="invoiceOverlay"></div>
+    <div class="invoice-modal" id="invoiceModal">
+        <div class="invoice-header">
+            <h2>🧾 FACTURA</h2>
+            <button class="invoice-close" id="invoiceClose">✕</button>
+        </div>
+        <div class="invoice-info">
+            <p><strong>Boutique Lili</strong></p>
+            <p>RIF: J-12345678-9</p>
+            <p>Fecha: <span id="invoiceFecha"></span></p>
+            <p>N° Factura: <span id="invoiceNum"></span></p>
+        </div>
+        <table class="invoice-table">
+            <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th>Cant.</th>
+                    <th>Precio</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody id="invoiceBody"></tbody>
+        </table>
+        <div class="invoice-totals">
+            <p>Subtotal: <span id="invoiceSubtotal"></span></p>
+            <p>IVA (16%): <span id="invoiceIVA"></span></p>
+            <p class="invoice-total"><strong>Total: <span id="invoiceTotal"></span></strong></p>
+        </div>
+        <div class="invoice-footer">
+            <p>¡Gracias por su compra!</p>
+            <button class="btn btn-primary" id="invoicePdf">Descargar PDF</button>
+            <button class="btn btn-outline" id="invoiceCerrar">Cerrar</button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <h2>Colecciones Exclusivas para Dama</h2>
+            <p>Ropa de calidad, elegancia y estilo en cada prenda</p>
+            <a href="#productos" class="btn btn-primary">Descubre Nuestros Productos</a>
+        </div>
+<div class="hero-image">
+            <img src="images/vestido1.jpeg" alt="Ropa paraama">
+        </div>
+    </section>
+
+    <!-- Productos Destacados -->
+    <section id="productos" class="productos">
+        <div class="container">
+            <h2>Nuestros Productos Destacados</h2>
+            <div class="productos-grid">
+                <!-- Producto 1 -->
+                <div class="producto-card" data-nombre="Vestido Formal" data-precio="180000" data-imagen="images/vestido1.jpeg">
+                    <div class="producto-image">
+                        <img src="images/vestido1.jpeg" alt="Vestido Formal">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Vestido Formal</h3>
+                        <p class="categoria">Vestidos</p>
+                        <div class="rating">★★★★★ (48 reseñas)</div>
+                        <div class="precio">
+                            <span class="precio-actual">Bs 180.000</span>
+                            <span class="precio-original">Bs 250.000</span>
+                        </div>
+                        <button class="btn btn-secondary" data-id="1">Agregar al Carrito</button>
+                    </div>
+                </div>
+
+                <!-- Producto 2 -->
+                <div class="producto-card" data-nombre="Blusa Elegante" data-precio="250000" data-imagen="images/vestido2.jpeg">
+                    <div class="producto-image">
+                        <img src="images/vestido2.jpeg" alt="Blusa Elegante">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Blusa Elegante</h3>
+                        <p class="categoria">Blusas</p>
+                        <div class="rating">★★★★☆ (32 reseñas)</div>
+                        <div class="precio">
+                            <span class="precio-actual">Bs 250.000</span>
+                            <span class="precio-original">Bs 350.000</span>
+                        </div>
+                        <button class="btn btn-secondary" data-id="2">Agregar al Carrito</button>
+                    </div>
+                </div>
+
+                <!-- Producto 3 -->
+                <div class="producto-card" data-nombre="Pantalón Premium" data-precio="650000" data-imagen="images/vestido3.jpeg">
+                    <div class="producto-image">
+                        <img src="images/vestido3.jpeg" alt="Pantalón Premium">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Pantalón Premium</h3>
+                        <p class="categoria">Pantalones</p>
+                        <div class="rating">★★★★★ (56 reseñas)</div>
+                        <div class="precio">
+                            <span class="precio-actual">Bs 650.000</span>
+                            <span class="precio-original">Bs 850.000</span>
+                        </div>
+                        <button class="btn btn-secondary" data-id="3">Agregar al Carrito</button>
+                    </div>
+                </div>
+
+                <!-- Producto 4 -->
+                <div class="producto-card" data-nombre="Bolso Exclusivo" data-precio="480000" data-imagen="images/vestido4.jpeg">
+                    <div class="producto-image">
+                        <img src="images/vestido4.jpeg" alt="Accesorios">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Bolso Exclusivo</h3>
+                        <p class="categoria">Accesorios</p>
+                        <div class="rating">★★★★★ (72 reseñas)</div>
+                        <div class="precio">
+                            <span class="precio-actual">Bs 480.000</span>
+                            <span class="precio-original">Bs 650.000</span>
+                        </div>
+                        <button class="btn btn-secondary" data-id="4">Agregar al Carrito</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categorías -->
+    <section id="categorias" class="categorias">
+        <div class="container">
+            <h2>Nuestras Categorías</h2>
+            <div class="categorias-grid">
+                <div class="categoria-card">
+                    <img src="https://images.unsplash.com/photo-1595777707802-c924191f1fd7?w=400&h=300&fit=crop" alt="Vestidos">
+                    <h3>Vestidos</h3>
+                    <p>Colecciones elegantes y sofisticadas</p>
+                    <a href="#" class="btn btn-outline">Ver Colección</a>
+                </div>
+                <div class="categoria-card">
+                    <img src="https://images.unsplash.com/photo-1598031212625-f32c9c6b2de5?w=400&h=300&fit=crop" alt="Blusas">
+                    <h3>Blusas</h3>
+                    <p>Diseños modernos y versátiles</p>
+                    <a href="#" class="btn btn-outline">Ver Colección</a>
+                </div>
+                <div class="categoria-card">
+                    <img src="https://images.unsplash.com/photo-1506629082632-20d6362caf60?w=400&h=300&fit=crop" alt="Pantalones">
+                    <h3>Pantalones</h3>
+                    <p>Confort y estilo combinados</p>
+                    <a href="#" class="btn btn-outline">Ver Colección</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Información de Envío -->
+    <section id="envio" class="envio">
+        <div class="container">
+            <h2>Información de Envío</h2>
+            <div class="envio-grid">
+                <div class="envio-card">
+                    <div class="envio-icon">🚚</div>
+                    <h3>Envío Gratis</h3>
+                    <p>En compras mayores a $100</p>
+                </div>
+                <div class="envio-card">
+                    <div class="envio-icon">⏱️</div>
+                    <h3>Entrega Rápida</h3>
+                    <p>En 3-5 días hábiles</p>
+                </div>
+                <div class="envio-card">
+                    <div class="envio-icon">🔄</div>
+                    <h3>Devoluciones Fáciles</h3>
+                    <p>Hasta 30 días sin preguntas</p>
+                </div>
+                <div class="envio-card">
+                    <div class="envio-icon">🛡️</div>
+                    <h3>Compra Segura</h3>
+                    <p>Garantía de satisfacción 100%</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer con Redes Sociales -->
+    <footer id="contacto" class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Boutique Lili</h3>
+                    <p>Tu tienda en línea de moda para dama con los mejores precios y calidad garantizada.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="#productos">Productos</a></li>
+                        <li><a href="#categorias">Categorías</a></li>
+                        <li><a href="#envio">Envío</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Síguenos</h3>
+                    <div class="social-links">
+                        <a href="https://facebook.com" target="_blank" class="social-icon">f</a>
+                        <a href="https://instagram.com" target="_blank" class="social-icon">📷</a>
+                        <a href="https://twitter.com" target="_blank" class="social-icon">𝕏</a>
+                        <a href="https://tiktok.com" target="_blank" class="social-icon">♪</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Boutique Lili. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
