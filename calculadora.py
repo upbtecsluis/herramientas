@@ -44,3 +44,5 @@ tk.Button(ventana, text="Limpiar", width=30, height=2, font=("Arial", 14),
           command=limpiar).pack(pady=10)
 
 ventana.mainloop()
+print("Calculadora cerrada")
+#print("Gracias por usar la Calculadora Silpos. ¡Hasta luego!")
